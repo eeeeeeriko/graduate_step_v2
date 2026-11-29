@@ -1,8 +1,14 @@
 <% if resource.errors.any? %>
   <div class="alert alert-danger">
     <ul class="mb-0">
-      <% resource.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
+      <% resource.errors.each do |error| %>
+        <li>
+          <% if error.attribute == :email && error.type == :taken %>
+            こちらのメールアドレスは使用できません。
+          <% else %>
+            <%= error.full_message %>
+          <% end %>
+        </li>
       <% end %>
     </ul>
   </div>
